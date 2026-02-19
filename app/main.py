@@ -1,4 +1,5 @@
 from scraping.scraper import BookScraper
+from processing.processor import BookProcessor
 
 
 def main():
@@ -8,9 +9,13 @@ def main():
 
     if html:
         books = scraper.parse_books(html)
-        print(f"Total books found: {len(books)}")
 
-        for book in books[:5]:
+        processor = BookProcessor()
+        processed_books = processor.process_books(books)
+
+        print(f"Total processed books: {len(processed_books)}")
+
+        for book in processed_books[:5]:
             print(book)
 
 
