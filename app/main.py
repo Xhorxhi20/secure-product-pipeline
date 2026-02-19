@@ -1,6 +1,7 @@
 from scraping.scraper import BookScraper
 from processing.processor import BookProcessor
 from api.currency_service import CurrencyService
+from security.encryption import EncryptionService
 
 
 
@@ -10,6 +11,7 @@ def main():
     scraper = BookScraper()
     processor = BookProcessor()
     currency_service = CurrencyService()
+    encryption_service = EncryptionService()
 
     html = scraper.fetch_page(scraper.BASE_URL)
 
@@ -31,9 +33,14 @@ def main():
         else:
             print("Could not retrieve exchange rate. Skipping EUR conversion.")
 
+        # 🔐 Encrypt title
+        for book in processed_books:
+            encrypted_title = encryption_service.encrypt(book["title"])
+            book["encrypted_title"] = encrypted_title
+
         print(f"Total processed books: {len(processed_books)}")
 
-        for book in processed_books[:5]:
+        for book in processed_books[:3]:
             print(book)
 
 if __name__ == "__main__":
